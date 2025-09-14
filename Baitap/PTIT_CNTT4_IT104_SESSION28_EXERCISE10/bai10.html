@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script> 
+
+        function addTask(taskName, taskList, callback) {
+            if (taskList.includes(taskName)) {
+                console.error(`Công việc "${taskName}" đã tồn tại trong danh sách`);
+                return;
+            }
+            taskList.push(taskName);
+            callback(`Công việc "${taskName}" đã được thêm thành công.`);
+        }
+        function deleteTask(taskName, taskList, callback) {
+            const index = taskList.indexOf(taskName);
+            if (index === -1) {
+                console.error(`Công việc "${taskName}" không tồn tại trong danh sách`);
+                return;
+            }
+            taskList.splice(index, 1);
+            callback(`Công việc "${taskName}" đã được xóa thành công.`);
+        }
+
+        function displayTasks(taskList) {
+            console.log("Danh sách công việc hiện tại:");
+            if (taskList.length === 0) {
+                console.log("Danh sách đang trống");
+            } else {
+                taskList.forEach((task, index) => {
+                    console.log(`${index + 1}. ${task}`);
+                });
+            }
+        }
+        let tasks = [];
+
+        addTask("Học JavaScript", tasks, console.log);
+        addTask("Làm bài tập", tasks, console.log);
+        addTask("Học JavaScript", tasks, console.log); 
+        displayTasks(tasks);
+
+        deleteTask("Đi chơi", tasks, console.log);
+        deleteTask("Làm bài tập", tasks, console.log);
+        displayTasks(tasks);
+
+    </script>
+</body>
+</html>

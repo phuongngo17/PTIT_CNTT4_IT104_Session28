@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function task1(callback) {
+            setTimeout(() => {
+                console.log("task1 được thực thi");
+                callback();
+            }, 1000);
+        }
+        function task2(callback) {
+            setTimeout(() => {
+                console.log("task2 được thực thi");
+                callback();
+            }, 1500);
+        }
+        function task3(callback) {
+            setTimeout(() => {
+                console.log("task3 được thưc thi! hoàn thành");
+            }, 2000);
+        }
+        function runAllTask() {
+            task1(() => {
+                task2(() => {
+                    task3()
+                })
+            })
+        }
+        runAllTask();
+    </script>
+</body>
+</html>
